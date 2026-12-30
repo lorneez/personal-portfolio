@@ -22,8 +22,8 @@ function Portfolio() {
   const [photo, setPhoto] = useState(0)
   const hero = useRef<HTMLElement>(null)
   useEffect(() => {
-    const id = location.hash.slice(1) || (location.pathname === '/career' ? 'career' : location.pathname === '/projects' ? 'projects' : 'home')
-    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+    const id = window.location.hash.slice(1) || (location.pathname === '/career' ? 'career' : location.pathname === '/projects' ? 'projects' : 'home')
+    document.getElementById(id)?.scrollIntoView({ behavior: 'auto' })
   }, [location.pathname, location.hash])
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
@@ -40,16 +40,16 @@ function Portfolio() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="site-header"><nav className="nav-shell" aria-label="Main navigation">
-      <a href="/#home" className="wordmark" aria-label="Lorne Zhang home">LZ<span>.</span></a>
-      <div className="nav-links">{sections.map(s => <a key={s.id} href={'/#'+s.id} aria-current={active === s.id ? 'location' : undefined}>{s.label}</a>)}</div>
-      <a className="nav-contact" href="/#contact">Get in touch <span>↗</span></a>
+      <a href="#home" className="wordmark" aria-label="Lorne Zhang home">LZ<span>.</span></a>
+      <div className="nav-links">{sections.map(s => <a key={s.id} href={'#'+s.id} aria-current={active === s.id ? 'location' : undefined}>{s.label}</a>)}</div>
+      <a className="nav-contact" href="#contact">Get in touch <span>↗</span></a>
     </nav></header>
     <main id="main">
       <section id="home" ref={hero} className="hero shell" onPointerMove={e => { if(e.pointerType !== 'mouse') return; const b=e.currentTarget.getBoundingClientRect(); hero.current?.style.setProperty('--mx',((e.clientX-b.left)/b.width*100)+'%'); hero.current?.style.setProperty('--my',((e.clientY-b.top)/b.height*100)+'%') }}>
         <div className="hero-copy"><p className="eyebrow"><i className="signal"/> SOFTWARE ENGINEER / BAY AREA</p>
           <h1>Lorne Zhang<span>.</span><br/><em>Engineer.<br/>Builder.<br/>Product creator.</em></h1>
           <p className="intro">Senior Software Engineer at Meta. I build infrastructure and scalable systems, and create products around problems I care about.</p>
-          <div className="actions"><a className="button primary" href="/#projects">Explore my work <span>↗</span></a><a className="button secondary" href="/#about">About me <span>↓</span></a></div>
+          <div className="actions"><a className="button primary" href="#projects">Explore my work <span>↗</span></a><a className="button secondary" href="#about">About me <span>↓</span></a></div>
         </div>
         <div className="hero-visual">
           <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/>
@@ -57,7 +57,7 @@ function Portfolio() {
           <div className="visual-label"><span>01 / PERSONAL INDEX</span><span>SF BAY AREA</span></div>
           <div className="floating-chip"><i className="signal"/> Currently building</div>
         </div>
-        <aside className="hero-stats"><div><strong>{Math.max(0,new Date().getFullYear()-2022)}+</strong><span>Years in industry</span></div><div><strong>02</strong><span>Products online</span></div><div><strong>Meta</strong><span>Senior engineer</span></div></aside>
+        <aside className="hero-stats"><div><strong>{Math.max(0,Math.floor((Date.now()-new Date('2022-06-01').getTime())/31557600000))}+</strong><span>Years in industry</span></div><div><strong>02</strong><span>Products online</span></div><div><strong>Meta</strong><span>Senior engineer</span></div></aside>
       </section>
       <section id="career" className="band"><div className="shell section-layout reveal"><div className="section-intro"><p className="eyebrow">01 / EXPERIENCE</p><h2>Building<br/>at scale.</h2><p>From consumer products to infrastructure.</p></div><div className="career-content"><div className="career-grid" role="group" aria-label="Explore career experience">{roles.map((r,i)=><button key={r.company} type="button" className={'career-card '+(role===i?'selected':'')} aria-pressed={role===i} onClick={()=>setRole(i)}><span className="company-mark" style={{color:r.color}}>{r.mark}</span><span><strong>{r.company}</strong><small>{r.role}</small><small>{r.period}</small></span></button>)}</div><div key={role} className="role-detail" aria-live="polite"><p>{roles[role].description}</p><small>{roles[role].tech}</small></div></div></div></section>
       <section id="projects" className="band"><div className="shell section-layout reveal"><div className="section-intro"><p className="eyebrow">02 / SELECTED WORK</p><h2>Built and<br/>shipped.</h2><p>Independent products, real domains.</p></div><div className="project-grid">
@@ -66,7 +66,7 @@ function Portfolio() {
       </div></div></section>
       <section id="about" className="band"><div className="shell section-layout reveal"><div className="section-intro"><p className="eyebrow">03 / BEYOND WORK</p><h2>More than<br/>code.</h2><p>Duke alum. Eagle Scout. Always curious.</p></div><div className="about-grid"><div className="photo-gallery"><div className="gallery-main"><img key={photo} src={photos[photo].src} alt={photos[photo].label} loading="lazy"/><span>{photos[photo].label}</span></div><div className="gallery-tabs">{photos.map((p,i)=><button key={p.src} aria-label={'View '+p.label} aria-pressed={i===photo} onClick={()=>setPhoto(i)}><img src={p.src} alt="" loading="lazy"/></button>)}</div></div><div className="about-copy"><h3>Curiosity is a habit.</h3><p>I studied computer science at Duke and have spent my career exploring how technology can solve real problems. Outside engineering, I enjoy fitness, travel, and learning new things.</p><div className="interest"><span>01</span> Fitness & training</div><div className="interest"><span>02</span> Travel & outdoors</div><div className="interest"><span>03</span> Building & learning</div></div></div></div></section>
       <section id="contact" className="band"><div className="shell section-layout reveal"><div className="section-intro"><p className="eyebrow">04 / CONTACT</p><h2>Let's<br/>connect.</h2><p>Have something interesting to discuss?</p></div><ContactForm/></div></section>
-    </main><footer className="shell footer"><span>© {new Date().getFullYear()} Lorne Zhang</span><a href="/#home">Back to top ↑</a></footer>
+    </main><footer className="shell footer"><span>© {new Date().getFullYear()} Lorne Zhang</span><a href="#home">Back to top ↑</a></footer>
   </>
 }
 export default function App(){return <BrowserRouter><Portfolio/></BrowserRouter>}
