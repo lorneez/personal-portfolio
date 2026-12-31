@@ -48,3 +48,5 @@
 @media(max-width:700px){.hero-name{font-size:14px}.company-logo{width:44px;height:34px}.career-rail:after{left:10%;right:10%;width:auto;top:43px;bottom:auto;height:1px;transform:scaleX(var(--career-progress));transform-origin:left}.view-mobile .desktop-device{display:none}.view-mobile .phone-device,.beauty .view-mobile .phone-device{width:min(84%,290px);margin:auto;transform:none}.view-mobile .phone-device:hover,.beauty .view-mobile .phone-device:hover{transform:none}}
 @media(max-width:360px){.hero-name{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.view-mobile .phone-device,.beauty .view-mobile .phone-device{transform:none}.device-composition{animation:none!important}}
+/* WCAG AA contrast pass for the warm editorial chapter's small text. */
+.about .section-label,.about .section-label span,.about-top>span,.about-index span,.about-index small{color:#665442}
