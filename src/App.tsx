@@ -25,12 +25,6 @@ const roles = [
 ]
 // Brand icon paths from Simple Icons (CC0; brand marks remain their owners’ trademarks).
 const companyPaths: Record<string,string> = {"meta": "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"}
-const architecture = [
-  { name: 'Request', caption: 'A client sends work to the system. The goal is a predictable, clear boundary.' },
-  { name: 'Route', caption: 'A routing layer distributes work across available workers to balance load.' },
-  { name: 'Process', caption: 'Independent workers can handle tasks in parallel and scale out as demand grows.' },
-  { name: 'Store', caption: 'Durable storage keeps state available beyond any individual worker.' },
-]
 const products = [
   { id: 'networth-tracker', index: '01', theme: 'finance', name: 'Networthing', category: 'FINTECH / PERSONAL FINANCE', tagline: 'See the whole picture.', description: 'Compensation is more than a salary. Networthing brings salary, bonuses and equity together in a ten-year projection, making the path ahead easier to visualize.', value: ['Model salary, bonus and RSU vest schedules', 'Explore a long-term wealth projection', 'Try the public tool without an account'], url: 'https://www.networthing.app', host: 'networthing.app', desktop: financeDesktop, mobile: financeMobile, caption: 'Live public Networthing interface. Example data from the site, not my personal finances.' },
   { id: 'beauty-vanity', index: '02', theme: 'beauty', name: 'Things I Put on My Face', category: 'CONSUMER / BEAUTY & LIFESTYLE', tagline: 'A space for the things you love.', description: 'Beauty collections deserve more than a list. A digital vanity brings makeup and skincare together in a personal space to discover, organize and decorate.', value: ['Explore beauty products', 'Arrange a personal vanity and its drawers', 'Designed around a shareable beauty identity'], url: 'https://www.thingsiputonmyface.com', host: 'thingsiputonmyface.com', desktop: beautyDesktop, mobile: beautyMobile, caption: 'Live vanity builder, Seoul Morning scene. Shown empty as a new guest vanity.' },
@@ -50,24 +44,6 @@ function SectionLabel({ number, children }: { number: string, children: React.Re
 }
 function Mark({ role }: { role: typeof roles[number] }) {
   return role.logo ? <svg viewBox="0 0 24 24" className="company-logo" aria-label={role.company} role="img"><path d={companyPaths[role.logo]} fill="currentColor"/></svg> : <span className="company-wordmark">{role.company === 'Capital One' ? 'Capital One' : 'sparrow'}</span>
-}
-function Architecture() {
-  const [active, setActive] = useState(1)
-  return <figure className="architecture">
-    <div className="architecture-top"><span>ENGINEERING INTERESTS</span><span className="legend"><i/> CONCEPTUAL MODEL</span></div>
-    <div className="architecture-diagram">
-      <svg viewBox="0 0 600 224" className="architecture-lines" aria-hidden="true" preserveAspectRatio="none">
-        <defs><linearGradient id="lineGradient"><stop stopColor="#c3d7f0" stopOpacity=".2"/><stop offset=".5" stopColor="#b9f5e6"/><stop offset="1" stopColor="#c3d7f0" stopOpacity=".2"/></linearGradient></defs>
-        <path d="M78 112H228M228 112Q300 112 345 36H420M228 112H420M228 112Q300 112 345 188H420M420 36Q485 36 522 112M420 112H522M420 188Q485 188 522 112" fill="none" stroke="#50667a" strokeWidth="1.5"/>
-        <path className="data-path" d="M78 112H228H420H522" stroke="url(#lineGradient)" strokeWidth="2" fill="none" strokeDasharray="7 12"/>
-        <path className="data-path alternate" d="M228 112Q300 112 345 36H420Q485 36 522 112" stroke="#7fb2f0" strokeWidth="1.5" fill="none" strokeDasharray="4 13"/>
-        <path className="data-path alternate" d="M228 112Q300 112 345 188H420Q485 188 522 112" stroke="#7fb2f0" strokeWidth="1.5" fill="none" strokeDasharray="4 13"/>
-        {[36,112,188].map(y=><rect key={y} x="397" y={y-14} width="46" height="28" rx="5" fill="#152331" stroke="#7993a6" opacity={active===2?1:.6}/>)}
-      </svg>
-      {architecture.map((n,i)=><button key={n.name} className={'system-node node-'+i+(i===active?' selected':'')} type="button" aria-pressed={i===active} onClick={()=>setActive(i)}><i/><span>{n.name}</span></button>)}
-    </div>
-    <figcaption aria-live="polite"><strong>{architecture[active].name}</strong> {architecture[active].caption}<small>Illustrative distributed-system pattern, not an employer architecture.</small></figcaption>
-  </figure>
 }
 function Showcase({ product }: { product: typeof products[number] }) {
   const [mode, setMode] = useState<'desktop'|'mobile'>(()=>window.matchMedia('(max-width: 700px)').matches?'mobile':'desktop')
@@ -188,7 +164,6 @@ function Portfolio() {
             <div className="career-rail" style={{'--career-progress':selected/3} as CSSProperties} role="group" aria-label="Career timeline">{roles.map((r,i)=><button type="button" key={r.company} className={'career-stop '+(selected===i?'active':'')} style={{'--company':r.color} as CSSProperties} onClick={()=>setSelected(i)} aria-pressed={selected===i} aria-controls="career-detail"><span className="career-year">{r.year}{i===3&&<small>NOW</small>}</span><span className="rail-dot"/><span className="career-company">{r.company}</span><span className="stop-arrow"><Arrow/></span></button>)}</div>
             <div id="career-detail" className="career-detail" style={{'--company':role.color} as CSSProperties} aria-live="polite"><div key={selected} className="role-content"><div className="role-brand"><Mark role={role}/><span>{role.period}</span></div><h3>{role.title}</h3><p className="role-summary">{role.summary}</p><ul>{role.details.map(d=><li key={d}>{d}</li>)}</ul><div className="tech-list">{role.tech.map(t=><span key={t}>{t}</span>)}</div></div><div className="role-index">0{selected+1}<span>/ 04</span></div></div>
           </div>
-          <div className="systems-block" data-enter><div><p className="section-label"><span>THE PRINCIPLES</span><i/> INTERACTIVE</p><h3>Think in systems.</h3><p>Reliability, parallelism and clear abstractions are what make infrastructure interesting to me.</p></div><Architecture/></div>
         </div>
       </section>
       <section id="projects" tabIndex={-1} className="work section">

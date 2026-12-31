@@ -37,7 +37,7 @@ with sync_playwright() as p:
         for id in ['career','projects','networth-tracker','beauty-vanity','about','contact']:
             page.locator('#'+id).scroll_into_view_if_needed();page.wait_for_timeout(120)
         page.evaluate('window.scrollTo({top:0,behavior:"instant"})');page.wait_for_timeout(650)
-        info=page.evaluate('''() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,nav:document.querySelector('.site-header').getBoundingClientRect().height,clipped:[...document.querySelectorAll('h1,h2,h3,.hero-copy,.hero-actions,.hero-footer,.career-stop,.role-content,.system-node,.project-header,.project-story,.visit-link,.preview-bar,.view-switch,.gallery-caption,.contact-form,.contact-fields,.footer-inner')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>[e.className||e.tagName,e.scrollWidth,e.clientWidth]),blank:[...document.querySelectorAll('[data-enter]')].filter(e=>+getComputedStyle(e).opacity<.5).length,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})''')
+        info=page.evaluate('''() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,nav:document.querySelector('.site-header').getBoundingClientRect().height,clipped:[...document.querySelectorAll('h1,h2,h3,.hero-copy,.hero-actions,.hero-footer,.career-stop,.role-content,.project-header,.project-story,.visit-link,.preview-bar,.view-switch,.gallery-caption,.contact-form,.contact-fields,.footer-inner')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>[e.className||e.tagName,e.scrollWidth,e.clientWidth]),blank:[...document.querySelectorAll('[data-enter]')].filter(e=>+getComputedStyle(e).opacity<.5).length,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})''')
         print('LAYOUT',w,json.dumps(info),flush=True)
         assert info['scroll']<=w and not info['clipped'] and not info['broken'] and not info['blank']
         assert info['nav']<=70
@@ -56,8 +56,7 @@ with sync_playwright() as p:
             button.click();assert button.get_attribute('aria-pressed')=='true'
             assert page.locator('.role-content').is_visible()
             if company in ['Meta','TikTok']: assert len(page.locator('.company-logo path').get_attribute('d'))>50
-        for node in ['Request','Route','Process','Store']:
-            button=page.get_by_role('button',name=node,exact=True);button.click();assert button.get_attribute('aria-pressed')=='true'
+        assert page.locator('.systems-block,.architecture').count()==0
         for name,actual in [('networth-tracker','https://www.networthing.app'),('beauty-vanity','https://www.thingsiputonmyface.com')]:
             art=page.locator('#'+name);assert art.locator('a.visit-link').get_attribute('href')==actual
             for mode in ['Desktop','Mobile']:

@@ -1,6 +1,6 @@
 # Lorne Zhang — portfolio
 
-Personal portfolio at https://lornezhang.me. React, TypeScript and Vite; no runtime animation or UI dependencies. The editorial V2 is a single responsive page supporting legacy /career and /projects links, with a conceptual interactive systems diagram, actual product screenshots, a keyboard/swipe gallery and the existing Formspree contact integration.
+Personal portfolio at https://lornezhang.me. React, TypeScript and Vite; no runtime animation or UI dependencies. The editorial V2 is a single responsive page supporting legacy /career and /projects links, with an interactive career journey, actual product screenshots, a keyboard/swipe gallery and the existing Formspree contact integration.
 
 ## Local development
 
@@ -23,7 +23,7 @@ npm run build
 python scripts/portfolio-smoke.py
 ```
 
-The smoke test checks eight viewport widths, compact navigation, all career and system controls, product preview switches, gallery swipe/keyboard behavior, field validation, mocked Formspree success and failure, reduced motion and page errors. It never sends real contact messages. Use `PORTFOLIO_URL=https://lornezhang.me/` to check production. Optionally pass `PORTFOLIO_BROWSER` for a Chromium executable and `PORTFOLIO_SCREENSHOTS` for screenshot output.
+The smoke test checks eight viewport widths, compact navigation, all career controls, product preview switches, gallery swipe/keyboard behavior, field validation, mocked Formspree success and failure, reduced motion and page errors. It never sends real contact messages. Use `PORTFOLIO_URL=https://lornezhang.me/` to check production. Optionally pass `PORTFOLIO_BROWSER` for a Chromium executable and `PORTFOLIO_SCREENSHOTS` for screenshot output.
 
 ## Deployment
 
